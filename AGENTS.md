@@ -12,12 +12,14 @@ Unity 6.7 / URP 17.7 프로젝트. 모든 코딩 에이전트의 공통 지침(�
 ## 코드
 
 - 위치 `Assets/Scripts/`. 기능 단위 폴더마다 `.asmdef`(이름=폴더 경로, 에디터 전용은 Editor asmdef로 분리).
+- 공용 코드는 `Assets/Scripts/Core/`에 있다. 씬 전환은 `SceneLoader`, 씬을 넘어 유지되는 단일 컴포넌트는 `SingletonBehaviour<T>`를 쓴다.
+- 테스트 위치: 플레이 모드가 필요하면 `Assets/Tests/Runtime/`, 에디터 전용이면 `Assets/Tests/Editor/`.
 - 스타일은 `.editorconfig`(C# 4-space, max 120). 자동 포매터 훅은 쓰지 않는다(턴마다 포맷하면 에이전트가 파일을 다시 읽어야 함). **커밋 전에 `npm run format:changed`**(변경·신규 파일만 CSharpier·Prettier)를 실행한다. 포매팅 외 목적의 훅은 사용할 수 있다.
 - 포매터 버전은 고정(`package.json`, `.config/dotnet-tools.json`)한다. 최신으로 올릴 때는 `npm run update:formatters` 후 커밋한다.
 - 입력은 Input System(레거시 Input Manager 금지), 렌더는 URP.
 - 비동기 구현은 별도 지시가 없어도 UniTask를 사용한다.
 - R3와 VContainer는 사용자가 명시적으로 요청한 경우에만 사용한다.
-- 플레이 모드에 들어갈 때 도메인 리로드를 하지 않는다. static 필드·이벤트는 이전 실행 값이 남으므로 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` 메서드에서 초기화한다.
+- 플레이 모드에 들어갈 때 도메인 리로드를 하지 않는다. static 필드·이벤트가 있는 타입은 `partial`로 선언하고 `[AutoStaticsCleanup]`(`Unity.Scripting.LifecycleManagement`)을 붙여 이전 실행 값을 지운다. 값을 일부러 유지할 때만 `[NoAutoStaticsCleanup]`을 쓴다(둘 다 없으면 경고 UAL0010).
 - 템플릿 기본 설치 패키지: UniTask·R3·VContainer·NuGetForUnity·CsvHelper(CSV 읽기·쓰기, NuGet). 프로젝트에서 쓰지 않으면 제거한다(UPM은 아래 「유니티 에디터 사용 규칙」의 패키지 명령, NuGet은 에디터의 NuGet > Manage NuGet Packages).
 
 ## 템플릿 구성 원칙
@@ -47,7 +49,8 @@ Unity 6.7 / URP 17.7 프로젝트. 모든 코딩 에이전트의 공통 지침(�
 - 패키지 추가·제거는 `unity command package add|remove --project-path . --name <패키지> --confirm true --wait true`로 한다(`packages-lock.json`도 에디터가 갱신). 에디터가 닫혀 있을 때만 `Packages/manifest.json`을 직접 고친다.
 - 검증 — 실행 중인 에디터를 재사용한다(`unity status`로 연결 확인). `unity build`는 배치 모드로 에디터를 새로 띄우므로 에디터가 열려 있을 때는 쓰지 않는다:
     - 컴파일: `unity recompile --project-path .` → `unity command console get --project-path . --level error`
-    - 테스트: `unity command test run --project-path . --mode editor`
+    - 테스트(EditMode): `unity command test run --project-path . --mode editor`
+    - 테스트(PlayMode): `unity command test run --project-path . --mode playmode --async-tests true` → `unity command test status --project-path . --detail failures`로 결과 확인
 
 ## 패키지 소스
 

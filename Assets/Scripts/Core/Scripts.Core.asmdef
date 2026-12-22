@@ -1,0 +1,14 @@
+{
+  "name": "Scripts.Core",
+  "rootNamespace": "Scripts.Core",
+  "references": ["UniTask"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
