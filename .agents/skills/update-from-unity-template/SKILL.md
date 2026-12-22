@@ -43,3 +43,4 @@ bash .agents/skills/update-from-unity-template/diff-template.sh
 2. `git diff`에 고른 항목만 들어 있는지 확인한다.
 3. `baseline.json`의 `version`을 비교한 새 버전으로 바꾼다. 건너뛴 항목은 다음 비교에 다시 나오지 않으므로, 커밋 메시지에 건너뛴 항목과 이유를 적는다.
 4. `npm run format:changed` 후 적용 내용과 `baseline.json`을 함께 커밋한다.
+5. 비교 스크립트가 출력한 `비교 폴더`를 삭제한다.

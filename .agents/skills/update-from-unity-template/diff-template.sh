@@ -22,6 +22,11 @@ to_posix() {
   if command -v cygpath >/dev/null 2>&1; then cygpath -u "$1"; else printf '%s\n' "$1"; fi
 }
 
+# Git Bash 전용 경로(/tmp/...)를 다른 도구도 열 수 있는 형태(C:/...)로 바꾼다.
+to_display() {
+  if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s\n' "$1"; fi
+}
+
 # 표준 입력 JSON에서 점으로 구분한 키의 값을 읽는다. 없으면 빈 줄.
 json_get() {
   node -e '
@@ -170,5 +175,7 @@ done < <(
   (($? == 1)) || die "비교에 실패했습니다."
 
 echo
-echo "전체 차이: $work_dir/changes.diff"
-echo "공식 변경 기록: $work_dir/new/package/CHANGELOG.md"
+display_dir="$(to_display "$work_dir")"
+echo "전체 차이: $display_dir/changes.diff"
+echo "공식 변경 기록: $display_dir/new/package/CHANGELOG.md"
+echo "비교 폴더(다 쓰면 삭제): $display_dir"
