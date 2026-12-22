@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Unity 6.3 / URP 17 프로젝트. 모든 코딩 에이전트의 공통 지침(스킬 정본은 `.agents/skills/`).
+Unity 6.7 / URP 17.7 프로젝트. 모든 코딩 에이전트의 공통 지침(스킬 정본은 `.agents/skills/`).
 `CLAUDE.md`는 이 파일을 `@AGENTS.md`로 임포트하므로, 지침 변경은 항상 **여기**에 한다.
 
 ## 편집 금지 (Unity가 관리)
