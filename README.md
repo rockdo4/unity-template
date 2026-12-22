@@ -1,6 +1,6 @@
 # Unity Template
 
-Unity 6.3 / URP 17 기반 프로젝트 템플릿. GitHub **템플릿 저장소(Template repository)** 로 새 프로젝트를 만들 수 있습니다.
+Unity 6.7 / URP 17.7 기반 프로젝트 템플릿. GitHub **템플릿 저장소(Template repository)** 로 새 프로젝트를 만들 수 있습니다.
 
 ## 새 프로젝트 시작
 
