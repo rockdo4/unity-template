@@ -30,7 +30,7 @@ unity command package remove --project-path . --name <패키지> --confirm true 
 
 | 추가 패키지       | 이유                                                                          |
 | ----------------- | ----------------------------------------------------------------------------- |
-| UniTask           | 비동기 처리                                                                   |
+| UniTask           | 비동기 처리. `SceneLoader`와 테스트가 사용하므로, 제거하려면 함께 지운다      |
 | R3 (UPM + NuGet)  | 반응형 이벤트 처리                                                            |
 | VContainer        | 의존성 주입                                                                   |
 | NuGetForUnity     | NuGet 패키지 설치                                                             |
