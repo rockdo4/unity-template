@@ -40,6 +40,11 @@ unity command package remove --project-path . --name <패키지> --confirm true 
 | Test Framework    | 테스트 실행(공식 템플릿에도 의존성으로 포함)                                  |
 | 내장 모듈         | 오디오, 2D 물리, 파티클, 비디오, 지형, 타일맵, 웹 요청 등 자주 쓰는 엔진 기능 |
 
+추가 코드:
+
+- `Assets/Scripts/Core/`: 비동기 씬 전환 `SceneLoader`, 단일 컴포넌트 `SingletonBehaviour<T>`
+- `Assets/Tests/`: 위 코드의 테스트. **Window > General > Test Runner**에서 실행한다.
+
 추가 설정:
 
 - Android: IL2CPP, ARM64(Google Play 64비트 요구)
