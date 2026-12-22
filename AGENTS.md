@@ -17,7 +17,13 @@ Unity 6.7 / URP 17.7 프로젝트. 모든 코딩 에이전트의 공통 지침(�
 - 입력은 Input System(레거시 Input Manager 금지), 렌더는 URP.
 - 비동기 구현은 별도 지시가 없어도 UniTask를 사용한다.
 - R3와 VContainer는 사용자가 명시적으로 요청한 경우에만 사용한다.
-- 템플릿 기본 설치 패키지: UniTask·R3·VContainer·NuGetForUnity. 프로젝트에서 쓰지 않으면 제거한다(아래 「유니티 에디터 사용 규칙」의 패키지 명령).
+- 플레이 모드에 들어갈 때 도메인 리로드를 하지 않는다. static 필드·이벤트는 이전 실행 값이 남으므로 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` 메서드에서 초기화한다.
+- 템플릿 기본 설치 패키지: UniTask·R3·VContainer·NuGetForUnity·CsvHelper(CSV 읽기·쓰기, NuGet). 프로젝트에서 쓰지 않으면 제거한다(UPM은 아래 「유니티 에디터 사용 규칙」의 패키지 명령, NuGet은 에디터의 NuGet > Manage NuGet Packages).
+
+## 템플릿 구성 원칙
+
+- 구성은 유니티 공식 Universal 3D 템플릿에 `README.md`의 「공식 템플릿에 더한 것」을 더한 것이다. 그 밖의 패키지·설정은 공식 값을 따른다.
+- 공식과 다르게 바꾸면 그 목록도 함께 고친다.
 
 ## 편집 경로
 
